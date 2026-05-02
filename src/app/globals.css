@@ -1,0 +1,174 @@
+:root {
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #111827;
+  --muted: #64748b;
+  --line: #d9e2ec;
+  --panel: #ffffff;
+  --primary: #0f766e;
+  --primary-dark: #0b5f59;
+  --danger: #b42318;
+  --success-bg: #ecfdf3;
+  --success: #067647;
+  --error-bg: #fff1f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  background: var(--primary);
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--primary-dark);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--foreground);
+  padding: 0.75rem 0.85rem;
+}
+
+input:focus {
+  border-color: var(--primary);
+  outline: 3px solid rgba(15, 118, 110, 0.16);
+}
+
+a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.page {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 18px;
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row > input {
+  flex: 1;
+}
+
+.title {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.05;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.helper {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.status {
+  margin: 0;
+  border-radius: 8px;
+  padding: 0.75rem 0.85rem;
+  line-height: 1.4;
+}
+
+.status.success {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.status.error {
+  color: var(--danger);
+  background: var(--error-bg);
+}
+
+.message-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message-item {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fbfdff;
+}
+
+.message-text {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+.message-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  .row {
+    display: grid;
+  }
+
+  .page {
+    padding-top: 18px;
+  }
+}
